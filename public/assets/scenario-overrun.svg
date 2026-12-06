@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+  <title>Work extends past its estimated end</title>
+  <g id="day-plan">
+    <rect x="3" y="4" width="24" height="26" rx="4.5"
+          fill="#fff" stroke="#25262a" stroke-width="1.6"/>
+    <path d="M7.5 10h10m-10 14h10" fill="none" stroke="#bcc9e8"
+          stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="estimated-end">
+    <path d="M21.5 8.5v3m0 11v3" fill="none" stroke="#6877a1"
+          stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g id="actual-time">
+    <rect x="7" y="13.75" width="24" height="6.5" rx="3.25" fill="#dbe4ff"/>
+    <path d="M21.5 13.75H27.75a3.25 3.25 0 0 1 0 6.5H21.5Z" fill="#465fe4"/>
+    <rect x="7" y="13.75" width="24" height="6.5" rx="3.25"
+          fill="none" stroke="#25262a" stroke-width="1.6"/>
+  </g>
+</svg>

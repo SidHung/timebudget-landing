@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=focus-v3-timebox" />
+    <link rel="stylesheet" href="src/styles.css?v=focus-v3-illustrations" />
   </head>
   <body>
     <header class="site-header">
@@ -57,30 +57,21 @@
         </div>
         <div class="shell problem-scenarios" aria-label="Three reasons a daily plan may need to change">
           <article class="scenario-card reveal">
-            <button type="button" class="scenario-icon visual-placeholder" data-visual-placeholder="scenario-unexpected" aria-expanded="false" aria-controls="brief-scenario-unexpected" aria-label="查看插圖設計需求：A1｜突發工作">place holder</button>
-            <aside class="design-brief" id="brief-scenario-unexpected" popover="manual" hidden lang="zh-Hant" aria-labelledby="title-scenario-unexpected">
-              <div class="design-brief-heading"><strong id="title-scenario-unexpected">A1｜突發工作</strong><button type="button" class="design-brief-close" aria-label="關閉設計需求">×</button></div>
-              <p><strong>目的：</strong>已排滿的一天突然出現新工作；強調時間衝突與「哪件事會被擠掉？」的疑問，不展示已完成的交換。</p><ul><li>建議：行事曆／時間區塊，加上一項明確插入的新任務。</li><li>避免只畫加號，看起來像一般「新增事件」按鈕。</li></ul><p><strong>尺寸與交付：</strong>52 × 52 px，圖案安全範圍約 34 × 34 px；SVG，三枚圖示的線粗、圓角與幾何風格一致。</p>
-              <small>共同風格：簡潔線條、圓角幾何、藍／青綠重點；表達時間取捨，避免警報與焦慮感。</small>
-            </aside>
+            <span class="scenario-icon">
+              <img src="public/assets/scenario-unexpected.svg" alt="" width="34" height="34" />
+            </span>
             <div><h3>Urgent work arrives</h3><p>Two hours of urgent work just landed. What still fits today?</p></div>
           </article>
           <article class="scenario-card reveal">
-            <button type="button" class="scenario-icon visual-placeholder" data-visual-placeholder="scenario-overrun" aria-expanded="false" aria-controls="brief-scenario-overrun" aria-label="查看插圖設計需求：A2｜工時超出預期">place holder</button>
-            <aside class="design-brief" id="brief-scenario-overrun" popover="manual" hidden lang="zh-Hant" aria-labelledby="title-scenario-overrun">
-              <div class="design-brief-heading"><strong id="title-scenario-overrun">A2｜工時超出預期</strong><button type="button" class="design-brief-close" aria-label="關閉設計需求">×</button></div>
-              <p><strong>目的：</strong>實際工時超過估算，壓縮其他任務的可用時間。</p><ul><li>建議：延伸的時鐘弧線、超出刻度的進度線，或跨越原定邊界的時間區塊。</li><li>避免碼錶或競速意象；表達容量改變，不是催促使用者加速。</li></ul><p><strong>尺寸與交付：</strong>52 × 52 px，圖案安全範圍約 34 × 34 px；SVG，三枚圖示的線粗、圓角與幾何風格一致。</p>
-              <small>共同風格：簡潔線條、圓角幾何、藍／青綠重點；表達時間取捨，避免警報與焦慮感。</small>
-            </aside>
+            <span class="scenario-icon">
+              <img src="public/assets/scenario-overrun.svg" alt="" width="34" height="34" />
+            </span>
             <div><h3>Work takes longer</h3><p>One task runs over. You’re still working, but the rest of your day feels out of control.</p></div>
           </article>
           <article class="scenario-card reveal">
-            <button type="button" class="scenario-icon visual-placeholder" data-visual-placeholder="scenario-ahead" aria-expanded="false" aria-controls="brief-scenario-ahead" aria-label="查看插圖設計需求：A3｜提早完成">place holder</button>
-            <aside class="design-brief" id="brief-scenario-ahead" popover="manual" hidden lang="zh-Hant" aria-labelledby="title-scenario-ahead">
-              <div class="design-brief-heading"><strong id="title-scenario-ahead">A3｜提早完成</strong><button type="button" class="design-brief-close" aria-label="關閉設計需求">×</button></div>
-              <p><strong>目的：</strong>時間被釋放，但尚未確定下一項重要工作；呈現空檔與待選任務，不預先畫出移入結果。</p><ul><li>建議：空出的時間區塊，旁邊放一項待選任務；保留待決定的狀態。</li><li>避免上升折線或績效圖表，以免被誤解為成長分析。</li></ul><p><strong>尺寸與交付：</strong>52 × 52 px，圖案安全範圍約 34 × 34 px；SVG，三枚圖示的線粗、圓角與幾何風格一致。</p>
-              <small>共同風格：簡潔線條、圓角幾何、藍／青綠重點；表達時間取捨，避免警報與焦慮感。</small>
-            </aside>
+            <span class="scenario-icon">
+              <img src="public/assets/scenario-ahead.svg" alt="" width="34" height="34" />
+            </span>
             <div><h3>You finish early</h3><p>You’ve freed up an hour. Which important task could you bring forward?</p></div>
           </article>
         </div>
@@ -114,19 +105,59 @@
           <article class="feature-card reveal">
             <h3>Adjust when plans change</h3>
             <p>Urgent work arrives? Make room. A task runs over? Revise its time. Finish early? Bring the next priority forward.</p>
-            <button type="button" class="rescheduling-placeholder visual-placeholder" data-visual-placeholder="flexible-rescheduling-demo" aria-expanded="false" aria-controls="brief-flexible-rescheduling-demo" aria-label="查看插圖設計需求：B｜彈性調整示意圖">place holder</button>
-            <aside class="design-brief" id="brief-flexible-rescheduling-demo" popover="manual" hidden lang="zh-Hant" aria-labelledby="title-flexible-rescheduling-demo">
-              <div class="design-brief-heading"><strong id="title-flexible-rescheduling-demo">B｜彈性調整示意圖</strong><button type="button" class="design-brief-close" aria-label="關閉設計需求">×</button></div>
-              <p><strong>目的：</strong>三秒內看懂「新工作加入 → 保留重要工作 → 明確移動放不下的任務」。第二區呈現困境，這張圖負責展示解法。</p>
-              <p><strong>尺寸與構圖：</strong>寬隨卡片調整（桌面約 330–340 px），高 350 px；Before → Change → Rebalanced 垂直排列，手機不需橫向捲動。</p>
-              <p><strong>容量口徑：</strong>先扣除固定時間後，剩餘 8 小時 30 分鐘可安排工作。已扣除的會議／生活時間不再計入下方任務合計。</p>
-              <ol><li><strong>Before：</strong>Release blocker 3h（Protected）、Launch post 3h、Research 2h 30m，合計 8h 30m。</li><li><strong>Change：</strong>加入 Urgent bug 2h，若全部保留會變成 10h 30m。</li><li><strong>Rebalanced：</strong>Release blocker 3h 與 Research 2h 30m 保留，Urgent bug 2h 加入今天；Launch post 3h 移至 Tomorrow。今天合計 7h 30m，剩餘 1h。</li></ol>
-              <p><strong>可調整原則：</strong>各任務的花費時間可由使用者調整，包括原先被扣除的時間安排。Protected 表示使用者的優先選擇，不表示鎖死工時。此範例選擇移動任務，不代表只能整筆搬移，也不要暗示系統自動決定。</p>
-              <p><strong>狀態：</strong>Protected 藍色、Added 暖橘、Moved 弱化並標明 Tomorrow；搭配文字，不只靠顏色。箭頭須連接實際目的地。不另外放入 Fixed 會議卡，避免重複扣除。</p>
-              <p><strong>交付：</strong>桌面／手機 Figma component、Before／Rebalanced variants、狀態 token、SVG 圖示與箭頭。任務名稱、時間及標籤可編輯，不烙在點陣圖片內。</p>
-              <p><strong>選配動態：</strong>500–700 ms；提供完整靜態版本。急件是主故事，超時與提早完成以產品文案補充，不把三個故事擠進同一張圖。</p>
-              <small>共同風格：簡潔線條、圓角幾何、藍／青綠重點；表達時間取捨，避免警報與焦慮感。</small>
-            </aside>
+            <div class="reschedule-demo" role="group" aria-label="Example of adjusting a day with 8 hours 30 minutes available">
+              <section class="reschedule-stage" aria-labelledby="reschedule-before">
+                <div class="reschedule-heading">
+                  <h4 id="reschedule-before">Before</h4>
+                  <span class="reschedule-total">8h 30m planned</span>
+                </div>
+                <div class="reschedule-capacity" aria-hidden="true">
+                  <span class="reschedule-segment--protected" style="--minutes: 180"></span>
+                  <span class="reschedule-segment--post" style="--minutes: 180"></span>
+                  <span class="reschedule-segment--research" style="--minutes: 150"></span>
+                </div>
+                <dl class="reschedule-tasks">
+                  <div><dt>Release blocker <span class="reschedule-status reschedule-status--protected">Protected</span></dt><dd>3h</dd></div>
+                  <div><dt>Launch post</dt><dd>3h</dd></div>
+                  <div><dt>Research</dt><dd>2h 30m</dd></div>
+                </dl>
+              </section>
+              <section class="reschedule-stage reschedule-stage--change" aria-labelledby="reschedule-change">
+                <div class="reschedule-heading">
+                  <h4 id="reschedule-change">Change</h4>
+                  <span class="reschedule-total">10h 30m if all kept</span>
+                </div>
+                <dl class="reschedule-tasks">
+                  <div><dt>Urgent bug <span class="reschedule-status reschedule-status--added">Added</span></dt><dd>+2h</dd></div>
+                </dl>
+              </section>
+              <section class="reschedule-stage" aria-labelledby="reschedule-after">
+                <div class="reschedule-heading">
+                  <h4 id="reschedule-after">Rebalanced</h4>
+                  <span class="reschedule-total">7h 30m <span class="reschedule-free">· 1h free</span></span>
+                </div>
+                <div class="reschedule-capacity" aria-hidden="true">
+                  <span class="reschedule-segment--protected" style="--minutes: 180"></span>
+                  <span class="reschedule-segment--research" style="--minutes: 150"></span>
+                  <span class="reschedule-segment--added" style="--minutes: 120"></span>
+                  <span class="reschedule-segment--free" style="--minutes: 60"></span>
+                </div>
+                <dl class="reschedule-tasks">
+                  <div><dt>Release blocker <span class="reschedule-status reschedule-status--protected">Protected</span></dt><dd>3h</dd></div>
+                  <div><dt>Research</dt><dd>2h 30m</dd></div>
+                  <div><dt>Urgent bug <span class="reschedule-status reschedule-status--added">Added</span></dt><dd>2h</dd></div>
+                </dl>
+                <div class="reschedule-moved">
+                  <span>Launch post <span class="reschedule-moved-duration">3h</span></span>
+                  <span class="reschedule-destination">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M1.5 6h8.75M7 2.75 10.25 6 7 9.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Moved to Tomorrow
+                  </span>
+                </div>
+              </section>
+            </div>
           </article>
         </div>
       </section>
@@ -220,6 +251,6 @@
 
       <section class="final-cta" id="cta"><div class="reveal"><h2>Fund today's most important work.</h2><button class="secondary-button service-entry" type="button" disabled title="Service access coming soon">Build Your Focus Budget</button><p class="service-note">Service access coming soon.</p></div></section>
     </main>
-    <script type="module" src="src/main.js?v=focus-v3"></script>
+    <script type="module" src="src/main.js?v=focus-v3-illustrations"></script>
   </body>
 </html>
