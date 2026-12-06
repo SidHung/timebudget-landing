@@ -14,10 +14,13 @@ img.donut{display:block;width:min(330px,100%);height:auto;margin:48px auto 0;bac
 /* Make the problem tangible before showing how TimeBudget responds. */
 .problem{padding-bottom:96px}
 .problem-inner{height:auto;min-height:560px}
-.problem-scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-28px}
-.scenario-card{min-height:154px;display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:start;background:rgba(255,255,255,.9);border:1px solid rgba(83,105,151,.1);border-radius:16px;padding:24px;box-shadow:0 12px 28px rgba(36,55,88,.09)}
-.scenario-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#e7edff;color:#465fe4}
-.scenario-icon :is(img,svg){width:34px;height:34px}
+.problem-scenarios{scroll-margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-28px}
+.scenario-card{min-height:154px;display:grid;grid-template-columns:66px minmax(0,1fr);gap:16px;align-items:start;background:rgba(255,255,255,.9);border:1px solid rgba(83,105,151,.1);border-radius:16px;padding:24px;box-shadow:0 12px 28px rgba(36,55,88,.09)}
+.scenario-icon{width:66px;height:66px;border-radius:16px;display:grid;place-items:center}
+.scenario-icon img{width:48px;height:48px}
+.scenario-icon--unexpected{background:#e0e8ff}
+.scenario-icon--overrun{background:#ffe9db}
+.scenario-icon--ahead{background:#d9f0e9}
 .scenario-card h3{margin:0 0 8px;font-size:16px;line-height:1.25}
 .scenario-card p{margin:0;color:#73777f;font-size:12px;line-height:1.45}
 

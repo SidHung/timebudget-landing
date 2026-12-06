@@ -1,19 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
-  <title>Work extends past its estimated end</title>
-  <g id="day-plan">
-    <rect x="3" y="4" width="24" height="26" rx="4.5"
-          fill="#fff" stroke="#25262a" stroke-width="1.6"/>
-    <path d="M7.5 10h10m-10 14h10" fill="none" stroke="#bcc9e8"
-          stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>Work runs beyond the estimated time</title>
+  <g id="clock" fill="none" stroke="#243451" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="20.5" cy="25.5" r="15.25" fill="#fff"/>
+    <path d="M20.5 16.5v9l6 3.5" stroke-width="3"/>
   </g>
-  <g id="estimated-end">
-    <path d="M21.5 8.5v3m0 11v3" fill="none" stroke="#6877a1"
-          stroke-width="1.4" stroke-linecap="round"/>
-  </g>
-  <g id="actual-time">
-    <rect x="7" y="13.75" width="24" height="6.5" rx="3.25" fill="#dbe4ff"/>
-    <path d="M21.5 13.75H27.75a3.25 3.25 0 0 1 0 6.5H21.5Z" fill="#465fe4"/>
-    <rect x="7" y="13.75" width="24" height="6.5" rx="3.25"
-          fill="none" stroke="#25262a" stroke-width="1.6"/>
+  <g id="time-overrun" fill="#ae451c">
+    <path d="M28 6.5c10.5 3.05 17.05 12.65 14.4 23" fill="none"
+          stroke="#ae451c" stroke-width="3.75" stroke-linecap="round"/>
+    <path d="m37.5 26.4 9.1 2.8-7.05 7.05Z" stroke="#ae451c" stroke-width="1.25" stroke-linejoin="round"/>
   </g>
 </svg>
