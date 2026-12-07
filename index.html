@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles.css?v=focus-v3-scenario-icons" />
+    <link rel="stylesheet" href="src/styles.css?v=focus-v3-timebox-demo" />
   </head>
   <body>
     <header class="site-header">
@@ -102,61 +102,47 @@
               </dl>
             </div>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card reveal" id="adjust-timebox">
             <h3>Adjust when plans change</h3>
             <p>Urgent work arrives? Make room. A task runs over? Revise its time. Finish early? Bring the next priority forward.</p>
-            <div class="reschedule-demo" role="group" aria-label="Example of adjusting a day with 8 hours 30 minutes available">
-              <section class="reschedule-stage" aria-labelledby="reschedule-before">
-                <div class="reschedule-heading">
-                  <h4 id="reschedule-before">Before</h4>
-                  <span class="reschedule-total">8h 30m planned</span>
+            <div class="reschedule-demo" data-timebox-demo data-step="start">
+              <div class="tb-motion-scene">
+                <span class="tb-motion-urgent">Urgent bug +2h</span>
+                <div class="tb-motion-task">
+                  <div>
+                    <h4>Launch post</h4>
+                    <p class="tb-motion-time-label">Timebox</p>
+                  </div>
+                  <div class="tb-motion-picker">
+                    <button class="tb-motion-hours" id="tb-motion-timebox" type="button"
+                      aria-label="Launch post Timebox, 3 hours" aria-expanded="false" aria-controls="tb-motion-options">
+                      <span class="tb-motion-hour-window" aria-hidden="true">
+                        <span class="tb-motion-hour-roll" data-hour-roll><span>1h</span><span>2h</span><span>3h</span></span>
+                      </span>
+                    </button>
+                    <div class="tb-motion-options" id="tb-motion-options" role="group" aria-label="Timebox durations" inert>
+                      <button class="tb-motion-option" type="button" data-duration="60" aria-pressed="false">1h</button>
+                      <button class="tb-motion-option" type="button" data-duration="120" aria-pressed="false">2h</button>
+                      <button class="tb-motion-option" type="button" data-duration="180" aria-pressed="true">3h</button>
+                    </div>
+                  </div>
                 </div>
-                <div class="reschedule-capacity" aria-hidden="true">
-                  <span class="reschedule-segment--protected" style="--minutes: 180"></span>
-                  <span class="reschedule-segment--post" style="--minutes: 180"></span>
-                  <span class="reschedule-segment--research" style="--minutes: 150"></span>
+                <div class="tb-motion-day">
+                  <div class="tb-motion-capacity">
+                    <strong>Today</strong>
+                    <span>8h 30m capacity</span>
+                  </div>
+                  <div class="tb-motion-meter" aria-hidden="true">
+                    <span class="tb-motion-kept" style="--tb-share:52.380952%"></span>
+                    <span class="tb-motion-delta" data-task-bar style="--tb-share:28.571429%"></span>
+                    <span class="tb-motion-extra" style="--tb-share:19.047619%"></span>
+                  </div>
+                  <span class="tb-motion-result" aria-live="polite" data-result>2h over</span>
                 </div>
-                <dl class="reschedule-tasks">
-                  <div><dt>Release blocker <span class="reschedule-status reschedule-status--protected">Protected</span></dt><dd>3h</dd></div>
-                  <div><dt>Launch post</dt><dd>3h</dd></div>
-                  <div><dt>Research</dt><dd>2h 30m</dd></div>
-                </dl>
-              </section>
-              <section class="reschedule-stage reschedule-stage--change" aria-labelledby="reschedule-change">
-                <div class="reschedule-heading">
-                  <h4 id="reschedule-change">Change</h4>
-                  <span class="reschedule-total">10h 30m if all kept</span>
-                </div>
-                <dl class="reschedule-tasks">
-                  <div><dt>Urgent bug <span class="reschedule-status reschedule-status--added">Added</span></dt><dd>+2h</dd></div>
-                </dl>
-              </section>
-              <section class="reschedule-stage" aria-labelledby="reschedule-after">
-                <div class="reschedule-heading">
-                  <h4 id="reschedule-after">Rebalanced</h4>
-                  <span class="reschedule-total">7h 30m <span class="reschedule-free">· 1h free</span></span>
-                </div>
-                <div class="reschedule-capacity" aria-hidden="true">
-                  <span class="reschedule-segment--protected" style="--minutes: 180"></span>
-                  <span class="reschedule-segment--research" style="--minutes: 150"></span>
-                  <span class="reschedule-segment--added" style="--minutes: 120"></span>
-                  <span class="reschedule-segment--free" style="--minutes: 60"></span>
-                </div>
-                <dl class="reschedule-tasks">
-                  <div><dt>Release blocker <span class="reschedule-status reschedule-status--protected">Protected</span></dt><dd>3h</dd></div>
-                  <div><dt>Research</dt><dd>2h 30m</dd></div>
-                  <div><dt>Urgent bug <span class="reschedule-status reschedule-status--added">Added</span></dt><dd>2h</dd></div>
-                </dl>
-                <div class="reschedule-moved">
-                  <span>Launch post <span class="reschedule-moved-duration">3h</span></span>
-                  <span class="reschedule-destination">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <path d="M1.5 6h8.75M7 2.75 10.25 6 7 9.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    Moved to Tomorrow
-                  </span>
-                </div>
-              </section>
+              </div>
+              <div class="tb-motion-controls">
+                <button class="tb-motion-play" type="button" data-play>Play demo</button>
+              </div>
             </div>
           </article>
         </div>
@@ -251,6 +237,6 @@
 
       <section class="final-cta" id="cta"><div class="reveal"><h2>Fund today's most important work.</h2><button class="secondary-button service-entry" type="button" disabled title="Service access coming soon">Build Your Focus Budget</button><p class="service-note">Service access coming soon.</p></div></section>
     </main>
-    <script type="module" src="src/main.js?v=focus-v3-illustrations"></script>
+    <script type="module" src="src/main.js?v=focus-v3-timebox-demo"></script>
   </body>
 </html>

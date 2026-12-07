@@ -61,3 +61,111 @@ document.querySelectorAll('[data-comparison-tabs]').forEach((comparison) => {
     });
   });
 });
+
+const root = document.querySelector('[data-timebox-demo]');
+if (root) {
+  const play = root.querySelector('[data-play]');
+  const picker = root.querySelector('#tb-motion-timebox');
+  const options = root.querySelector('#tb-motion-options');
+  const choices = [...options.querySelectorAll('[data-duration]')];
+  const demoChoice = options.querySelector('[data-duration="60"]');
+  const hourRoll = root.querySelector('[data-hour-roll]');
+  const taskBar = root.querySelector('[data-task-bar]');
+  const result = root.querySelector('[data-result]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dayCapacity = 510;
+  const otherTimeboxes = 450;
+  const initialDuration = 180;
+  const demoDuration = 60;
+  const fullScale = otherTimeboxes + initialDuration;
+  let duration = initialDuration;
+  let busy = false;
+  const pause = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+  const setOpen = (open) => {
+    options.inert = !open;
+    picker.setAttribute('aria-expanded', String(open));
+  };
+
+  const setBusy = (value) => {
+    busy = value;
+    [picker, play, ...choices].forEach((button) => {
+      if (value) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+    });
+  };
+
+  const adjustDuration = async (nextDuration) => {
+    if (nextDuration === duration) return;
+    root.dataset.step = 'shift';
+    const hours = nextDuration / 60;
+    hourRoll.style.setProperty('--tb-hour-row', 1 - hours);
+    taskBar.style.setProperty('--tb-share', (nextDuration / fullScale) * 100 + '%');
+
+    if (!reducedMotion.matches) await pause(630);
+
+    duration = nextDuration;
+    root.dataset.step = 'settled';
+    choices.forEach((choice) => choice.setAttribute('aria-pressed', String(Number(choice.dataset.duration) === duration)));
+    picker.setAttribute('aria-label', 'Launch post Timebox, ' + hours + (hours === 1 ? ' hour' : ' hours'));
+    const excess = otherTimeboxes + duration - dayCapacity;
+    result.toggleAttribute('data-fits', excess <= 0);
+    result.textContent = excess > 0 ? (excess / 60) + 'h over' : 'Fits today';
+  };
+
+  picker.addEventListener('click', () => {
+    if (!busy) setOpen(options.inert);
+  });
+
+  options.addEventListener('click', async (event) => {
+    const choice = event.target.closest('[data-duration]');
+    if (!choice || busy) return;
+    picker.focus();
+    setOpen(false);
+    setBusy(true);
+    await adjustDuration(Number(choice.dataset.duration));
+    setBusy(false);
+    if (reducedMotion.matches) play.textContent = duration === demoDuration ? 'Show original' : 'Show adjustment';
+  });
+
+  const pickerGroup = picker.parentElement;
+  pickerGroup.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || options.inert || busy) return;
+    event.preventDefault();
+    picker.focus();
+    setOpen(false);
+  });
+  pickerGroup.addEventListener('focusout', (event) => {
+    if (!busy && !pickerGroup.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!busy && !pickerGroup.contains(event.target)) setOpen(false);
+  });
+
+  if (reducedMotion.matches) play.textContent = 'Show adjustment';
+  play.addEventListener('click', async () => {
+    if (busy) return;
+    setOpen(false);
+    setBusy(true);
+    if (reducedMotion.matches) {
+      const showBefore = duration === demoDuration;
+      await adjustDuration(showBefore ? initialDuration : demoDuration);
+      play.textContent = showBefore ? 'Show adjustment' : 'Show original';
+      setBusy(false);
+      return;
+    }
+
+    play.textContent = 'Playing…';
+    await adjustDuration(initialDuration);
+    await pause(180);
+    setOpen(true);
+    await pause(320);
+    demoChoice.setAttribute('data-demo-target', '');
+    await pause(430);
+    setOpen(false);
+    demoChoice.removeAttribute('data-demo-target');
+    await adjustDuration(demoDuration);
+    play.textContent = 'Replay demo';
+    setBusy(false);
+  });
+}
